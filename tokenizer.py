@@ -1,12 +1,14 @@
 import torch
 import sentencepiece as sp
+from sklearn.model_selection import train_test_split
 
-with open ("shakesphere.txt" , "r" , encoding="utf-8") as data:
+
+with open ("shakesphere_work.txt" , "r" , encoding="utf-8") as data:
     text = data.read()
     
 
 sp.SentencePieceTrainer.Train(
-    input = "shakesphere.txt",
+    input = "shakesphere_work.txt",
     model_prefix = "tokenizer",
     vocab_size = 10000,
     model_type = "bpe",
